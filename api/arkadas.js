@@ -24,7 +24,7 @@ const num = v => Math.max(0, Math.min(1e7, Math.round(+v || 0)));
 function clean(c) {
   c = c || {};
   return { id: String(c.id || "").slice(0, 12), n: String(c.n || "Arkadaş").slice(0, 20), av: String(c.av || "🙂").slice(0, 4),
-    a: num(c.a), c: num(c.c), k: num(c.k), s: num(c.s), r: num(c.r), w: num(c.w), d: String(c.d || "").slice(0, 10) };
+    a: num(c.a), c: num(c.c), k: num(c.k), s: num(c.s), r: num(c.r), w: num(c.w), d: String(c.d || "").slice(0, 10), sp: num(c.sp), sm: String(c.sm || "").replace(/[^0-9-]/g, "").slice(0, 7) };
 }
 
 module.exports = async (req, res) => {
