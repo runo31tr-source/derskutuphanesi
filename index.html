@@ -268,6 +268,28 @@ html.gated nav>#langbtn{display:inline-flex!important}
 html.dys body,html.dys input,html.dys button{font-family:Verdana,Tahoma,"Segoe UI",sans-serif!important}html.dys .box,html.dys .about,html.dys p,html.dys li{letter-spacing:.04em;word-spacing:.14em;line-height:1.85}
 @media print{.ptleg,#ptq,.nett input{print-color-adjust:exact}}
 
+#ybsnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:850}
+#ybsnow i{position:absolute;top:-30px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(30,64,175,.55);animation:ybfall linear infinite;font-style:normal;will-change:transform}
+#ybsnow i.fl{background:none;box-shadow:none;color:#fff;text-shadow:0 0 4px rgba(30,64,175,.75);line-height:1}
+@keyframes ybfall{to{transform:translate3d(var(--dx),calc(100vh + 60px),0) rotate(360deg)}}
+#yblights{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:space-between;overflow:hidden;height:20px;padding:0 8px;pointer-events:none;border-top:2px solid #14532d;}
+#yblights i{flex:none;width:9px;height:14px;border-radius:3px 3px 50% 50%;background:var(--c);box-shadow:0 0 9px var(--c);margin:0 7px;animation:ybblink 1.5s ease-in-out infinite}
+@keyframes ybblink{50%{opacity:.3;box-shadow:none}}
+html.yb .hero:not([style]),.ybhero{background:linear-gradient(135deg,#7f1d1d,#b91c1c 45%,#14532d)!important;color:#fff}
+html.yb header{box-shadow:0 3px 0 #b91c1c}html.yb .banner{border-color:#b91c1c}
+html.yb .ybban{border:3px solid #fde68a}
+.ybban{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:14px 0;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e40af);color:#fff;text-decoration:none}
+.ybban b{color:#fff}.ybban small{color:#dbeafe}.ybtxt b{display:block;font-size:21px}.ybtxt small{font-size:15px}
+.ybcount{display:flex;gap:8px}.ybcount span{min-width:62px;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.16);text-align:center}.ybcount span b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}.ybcount span small{font-size:12px;color:#fff}.ybnew{font-size:24px;color:#fde68a!important}
+.ybhero .ybcount{margin-top:14px;flex-wrap:wrap}
+.ybgift{text-align:center;border:3px dashed #dc2626}.ybbox{font-size:92px;line-height:1.1;background:none;border:0;cursor:pointer;animation:ybshake 1.6s infinite}.ybopen{font-size:64px}
+@keyframes ybshake{0%,60%,100%{transform:none}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
+.ybtw{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:start}.ybman{width:170px;height:auto;background:linear-gradient(#bfdbfe,#eff6ff);border-radius:16px}@media(max-width:700px){.ybtw{grid-template-columns:1fr;justify-items:center}.ybtw>div{width:100%}.ybman{width:130px}.ybban{justify-content:center;text-align:center}}
+#ybcv{width:100%;max-width:420px;height:auto;border-radius:16px;display:block;margin:8px 0}#ybfire{position:fixed;inset:0;pointer-events:none;z-index:9998}
+@media(prefers-reduced-motion:reduce){#ybsnow{display:none}#yblights i,.ybbox{animation:none}}html.rm #ybsnow{display:none}
+@media print{#ybsnow,#yblights,#ybfire{display:none!important}}
+html.yb:not([data-theme="dark"]) #ybsnow i:not(.fl){background:#a8cbf7;box-shadow:0 0 3px #5b93dd}html.yb:not([data-theme="dark"]) #ybsnow i.fl{color:#8dbbf5;text-shadow:0 0 2px #3f7fd0}
+
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);font-weight:700;margin-top:6px}.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.gbox{display:grid;justify-items:center;gap:6px;text-align:center}.gbox h3{margin:6px 0 0}.gbox select{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .gring{width:160px;height:160px;border-radius:50%;display:grid;place-items:center}.gin{width:126px;height:126px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}.gin b{font-size:34px;line-height:1}.gin small{color:var(--mute);font-weight:700}
@@ -325,7 +347,7 @@ html.dys body,html.dys input,html.dys button{font-family:Verdana,Tahoma,"Segoe U
 </div></header>
 <main id="app"></main>
 <form name="sorun-bildir" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="tur"><input name="konu"><textarea name="aciklama"></textarea><input name="iletisim"></form>
-<footer><div><a href="#">Ana Sayfa</a> · <a href="#siniflar">Sınıflar</a> · <a href="#atam">Atam</a> · <a href="#araclar">Araçlar</a> · <a href="#duyurular">Duyurular</a> · <a href="#hakkimizda">Hakkımızda</a> · <a href="#sorun-bildir">Sorun Bildir</a> · <a href="#yardim">Yardım</a> · <a href="#gizlilik">Gizlilik</a></div><div style="margin-top:6px">© 2026 Ders Kütüphanesi · Ücretsiz eğitim platformu · Sürüm 26.12.1</div></footer>
+<footer><div><a href="#">Ana Sayfa</a> · <a href="#siniflar">Sınıflar</a> · <a href="#atam">Atam</a> · <a href="#araclar">Araçlar</a> · <a href="#duyurular">Duyurular</a> · <a href="#hakkimizda">Hakkımızda</a> · <a href="#sorun-bildir">Sorun Bildir</a> · <a href="#yardim">Yardım</a> · <a href="#gizlilik">Gizlilik</a></div><div style="margin-top:6px">© 2026 Ders Kütüphanesi · Ücretsiz eğitim platformu · Sürüm 26.12.2</div></footer>
 <button id="top" class="totop" type="button" aria-label="Yukarı çık">↑</button>
 
 <script>
@@ -4750,7 +4772,7 @@ function reportPage(){
 }
 const REPORT_EMAIL=""; // Sorun bildirimlerinin gideceği e-posta (boşsa sadece kopyalama gösterilir)
 // ===== Sürüm 1.1: Duyurular ve çalışma araçları =====
-const VERSION="26.12.1";
+const VERSION="26.12.2";
 function lsGet(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}
 let FAV=new Set(lsGet("favoriler",[])), WRONG=lsGet("yanlislar",{}), ST=lsGet("istatistik",{answered:0,correct:0,days:[]}), NOTES=lsGet("notlar",[]);
@@ -4775,7 +4797,8 @@ function toolsPage(){app.innerHTML=`<div class="crumb"><a href="#">Ana Sayfa</a>
 // ---- Duyurular ----
 const NEWS=[
  {"tag": "Yakında", "cls": "soon", "e": "🔭", "t": "Sonraki sürüm yakında", "d": "Sıradaki güncellemede planlananlar:", "li": ["📖 Kalan kısa konu anlatımları: 11. sınıf Matematik, Fizik, Kimya, Coğrafya ve Felsefe; 12. sınıf dersleri; 1-6. sınıfların kısa kalan konuları", "🎯 Kalan derslere kazanım listeleri", "🔔 iPhone'da uygulama kapalıyken bildirim (sunucudan bildirim gönderme altyapısı gerekiyor)"]},
- {"tag": "Yeni sürüm", "cls": "new", "e": "🎆", "t": "Sürüm 26.12.1 yayında", "d": "2026'nın Aralık ayındaki ilk sürüm. Bu sürümde gelenler:", "li": ["🎆 Yıl Özetim: bu yıl kaç soru çözdün, kaç gün çalıştın, en uzun serin kaç gün? Özetini resim olarak da indirebilirsin", "📖 11. sınıf Türk Dili ve Edebiyatı (22), Tarih (21) ve Biyoloji (20) konu anlatımları uzatıldı", "✍️ Bu 63 konunun her birine elle hazırlanmış yeni bir soru eklendi", "🎯 11. sınıf Edebiyat ve Tarih'te 43 konuya kazanım eklendi", "🛠️ Düzeltme: 7. sınıf Sosyal Bilgiler ve Din Kültürü kazanımları görünmüyordu, artık görünüyor", "🛠️ Düzeltme: Bulut yedeği ve sunucudan ödev teslimi için eksik olan sunucu dosyaları siteye yüklendi"]},
+ {"tag": "Yeni sürüm", "cls": "new", "e": "🎄", "t": "Sürüm 26.12.2 yayında: Yılbaşı güncellemesi!", "d": "Yeni yıl geliyor! Yılbaşı teması 7 Ocak'a kadar açık. Bu sürümde gelenler:", "li": ["❄️ Yılbaşı teması: kar yağışı, yanıp sönen ışıklar, kırmızı-yeşil renkler ve ağaçlı logo. İstersen Yılbaşı Köşesi'nden kapatabilirsin", "⏳ Yeni yıla canlı geri sayım; gece yarısı havai fişek gösterisi", "🎁 Her gün bir hediye: mağaza puanı ve ilginç bir bilgi. 1 Ocak'taki hediye 100 puan!", "⛄ Kardan Adam Testi: her doğru cevapta kardan adamına bir parça eklenir", "💌 Yılbaşı kartı: adını ve mesajını yaz, kartını resim olarak indir", "✨ Yeni yıl hedeflerim listesi", "🎨 Mağazada 4 yılbaşı avatarı: kardan adam, ağaç, geyik ve hediye kutusu"]},
+ {"tag": "Eski sürüm", "cls": "old", "old": 1, "e": "🎆", "t": "Sürüm 26.12.1 yayında", "d": "2026'nın Aralık ayındaki ilk sürüm. Bu sürümde gelenler:", "li": ["🎆 Yıl Özetim: bu yıl kaç soru çözdün, kaç gün çalıştın, en uzun serin kaç gün? Özetini resim olarak da indirebilirsin", "📖 11. sınıf Türk Dili ve Edebiyatı (22), Tarih (21) ve Biyoloji (20) konu anlatımları uzatıldı", "✍️ Bu 63 konunun her birine elle hazırlanmış yeni bir soru eklendi", "🎯 11. sınıf Edebiyat ve Tarih'te 43 konuya kazanım eklendi", "🛠️ Düzeltme: 7. sınıf Sosyal Bilgiler ve Din Kültürü kazanımları görünmüyordu, artık görünüyor", "🛠️ Düzeltme: Bulut yedeği ve sunucudan ödev teslimi için eksik olan sunucu dosyaları siteye yüklendi"]},
  {tag:"Eski sürüm",cls:"old",old:1,e:"🗂️",t:"Sürüm 26.11.1: Yeni sürüm adları",d:"Bu sürümden itibaren sürüm adları tarihe göre veriliyor. 26.11.1 = 2026 yılı, 11. ay (Kasım), o ayın 1. sürümü. Aynı ay içinde çıkan bir sonraki sürüm 26.11.2 olur, Aralık'taki ilk sürüm 26.12.1 olur. Bu sürümde gelenler:",li:["🗓️ Yeni sürüm adlandırması: yıl.ay.sıra (3.3'ten sonraki sürüm 26.11.1)","📖 10. sınıf Türk Dili ve Edebiyatı konu anlatımları uzatıldı (20 konu): destan, divan, halk, âşık ve tekke edebiyatı, nazım biçimleri, divan şairleri","📖 10. sınıf Matematik konu anlatımları uzatıldı (22 konu): fonksiyonlar, polinomlar, permütasyon, kombinasyon, olasılık, çokgenler, katı cisimler ve dönüşüm geometrisi","✍️ Bu 42 konunun her birine elle hazırlanmış yeni bir soru eklendi"]},
  {tag:"Eski sürüm",cls:"old",old:1,e:"🗂️",t:"Versiyon 3.3: Büyük güncelleme",d:"Önceki sürüm. 3.3 ile gelenler:",li:["🎯 Sınav Merkezi: LGS (13 Haziran 2027) ve YKS (19-20 Haziran 2027) geri sayımı; LGS, TYT ve AYT için net hesaplama. 8. ve 12. sınıflarda ana sayfada sınav sayacı","✅ Konu Takip Çizelgesi: her sınıfın bütün konularını işaretle, ders ders ilerlemeni gör, yazdır","⚛️ Etkileşimli Periyodik Tablo: 118 element, gruplarına göre renkli; dokununca adı, grubu, periyodu, ilk 20 element için katman dağılımı","📈 Fonksiyon Grafiği Çizici: 3 fonksiyonu aynı anda çiz, yakınlaştır, uzaklaştır","📖 Okuma Hızı Testi: dakikada kaç kelime okuduğunu ölç, anlamanı bir soruyla kontrol et","🧠 Yeni oyun: Zihinden İşlem Yarışı (toplama, çıkarma, çarpım tablosu, bölme; 3 zorluk)","📚 Okuma Günlüğüm: okuduğun kitapları, sayfaları ve süreyi kaydet","📒 Kelime Defterim: İngilizce konulardaki kelimeleri deftere ekle, dinle, kendini sına, yazdır","🎧 Pomodoro'ya odak sesleri: yağmur, derin uğultu, beyaz gürültü","🔤 Disleksi dostu yazı seçeneği (Temalar sayfasında)","📖 10. sınıf Fizik ve Kimya konu anlatımları uzatıldı (40 konu) ve her birine elle hazırlanmış yeni bir soru eklendi"]},
  {tag:"Eski sürüm",cls:"old",old:1,e:"🗂️",t:"Versiyon 3.2: Hata düzeltmesi ve 10. sınıf",d:"Önceki sürüm. 3.2 ile gelenler:",li:["🛠️ Hata düzeltmesi: İngilizce arayüz seçildiğinde sayfanın boş kalması ve Koyu/Açık düğmesinin çalışmaması düzeltildi","📖 10. sınıf Tarih, Coğrafya, Felsefe ve Biyoloji konu anlatımları uzatıldı (64 konu)","✍️ Bu 64 konunun her birine elle hazırlanmış yeni bir soru eklendi","🎯 10. sınıf Tarih, Coğrafya ve Felsefe için kazanım listeleri (48 konu)","🌍 İngilizce arayüzde ana sayfa, konu sayfaları, alıştırmalar, takvim, notlar, istatistikler ve yükleme sayfası daha çok çevrildi"]},
@@ -6231,6 +6254,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 
 // ===== Sürüm 2.7: Özel gün logoları, tanıtım filmi, İngilizce kelime kartları =====
 const OZEL={
+ "12-31":{e:"🎄",t:"Yılbaşı Gecesi",m:"Yeni yıla saatler kaldı! Yılbaşı Köşesi'nde birlikte geri sayalım."},
+ "01-01":{e:"🎉",t:"Yeni Yıl",m:"Mutlu yıllar! Yeni yılın sağlık, mutluluk ve başarı getirsin."},
  "03-08":{e:"🌷",t:"Dünya Kadınlar Günü",m:"Bütün kadınların Dünya Kadınlar Günü kutlu olsun!"},
  "03-12":{e:"🇹🇷",t:"İstiklal Marşı'nın Kabulü",m:"İstiklal Marşı'mızın kabulünün yıl dönümünde Mehmet Akif Ersoy'u saygıyla anıyoruz."},
  "03-14":{e:"🩺",t:"Tıp Bayramı",m:"Bütün sağlık çalışanlarımızın Tıp Bayramı kutlu olsun!"},
@@ -7139,12 +7164,86 @@ setTimeout(yoSave,2500);document.addEventListener("visibilitychange",()=>{if(doc
 TOOLS.push(["yilozeti","🎆","Yıl Özetim","Bu yılki çalışmalarının özeti"]);
 Object.assign(EN,{"Yıl Özetim":"My Year in Review","Bu yılki çalışmalarının özeti":"A summary of your year","🖼️ Resim olarak indir":"🖼️ Download as image","🎯 Yeni yıl hedefimi koy":"🎯 Set my new year goal"});
 
+// ===== Sürüm 26.12.2: Yılbaşı =====
+function ybIn(d){d=d||new Date();const m=d.getMonth(),g=d.getDate();return (m===11&&g>=20)||(m===0&&g<=7)}
+function ybNext(d){d=d||new Date();return d.getMonth()===0&&d.getDate()<=7?d.getFullYear():d.getFullYear()+1}
+function ybLeft(){return new Date(ybNext(),0,1)-new Date()}
+function ybOn(){try{return localStorage.getItem("ybTema")!=="0"}catch(e){return true}}
+const YB=ybIn();
+const YBPUAN=30;
+function ybApply(){const on=ybIn()&&ybOn()&&!(OZ&&(OZ.ata||OZ.yas)),R=document.documentElement;R.classList.toggle("yb",on);
+  let s=document.getElementById("ybsnow"),l=document.getElementById("yblights");
+  if(!on){if(s)s.remove();if(l)l.remove();return}
+  if(!s){const n=innerWidth<700?22:46;s=document.createElement("div");s.id="ybsnow";s.setAttribute("aria-hidden","true");
+    s.innerHTML=Array.from({length:n},()=>{const z=6+Math.random()*16,t=8+Math.random()*12,big=z>17;return `<i class="${big?"fl":""}" style="left:${(Math.random()*100).toFixed(1)}%;${big?`font-size:${z.toFixed(0)}px`:`width:${(z/2).toFixed(1)}px;height:${(z/2).toFixed(1)}px`};animation-duration:${t.toFixed(1)}s;animation-delay:-${(Math.random()*t).toFixed(1)}s;--dx:${(Math.random()*120-60).toFixed(0)}px;opacity:${(.45+Math.random()*.5).toFixed(2)}">${big?"❄":""}</i>`}).join("");document.body.appendChild(s)}
+  if(!l){const h=document.querySelector("header");if(h){l=document.createElement("div");l.id="yblights";l.setAttribute("aria-hidden","true");l.innerHTML=Array.from({length:40},(_,i)=>`<i style="--c:${["#ef4444","#facc15","#22c55e","#38bdf8","#e879f9"][i%5]};animation-delay:${(i%5)*.3}s"></i>`).join("");h.appendChild(l)}}
+  const lg=document.querySelector(".logo span");if(lg&&!OZ)lg.textContent="🎄"}
+function ybFire(){if(document.documentElement.classList.contains("rm")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;let c=document.getElementById("ybfire");if(c)c.remove();c=document.createElement("canvas");c.id="ybfire";c.setAttribute("aria-hidden","true");c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+  const x=c.getContext("2d"),P=[],t0=performance.now();let last=-999;
+  const f=t=>{const e=t-t0;if(e>8000||!c.isConnected){c.remove();return}x.clearRect(0,0,c.width,c.height);
+    if(e<6300&&e-last>480){last=e;const X=c.width*(.12+Math.random()*.76),Y=c.height*(.12+Math.random()*.4),H=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=2+Math.random()*3.4;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:H+Math.random()*40})}}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.014;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=`hsl(${p.h} 95% 60%)`;x.beginPath();x.arc(p.x,p.y,3,0,6.3);x.fill()}
+    requestAnimationFrame(f)};requestAnimationFrame(f)}
+function ybTick(){const L=ybLeft(),bx=document.querySelectorAll("[data-ybc]");if(!bx.length&&L>1500)return;
+  if(L<=0){bx.forEach(b=>{if(!b.dataset.yeni){b.dataset.yeni=1;b.innerHTML=`<b class="ybnew">🎉 Mutlu yıllar! Hoş geldin ${ybNext()}!</b>`}});
+    if(L>-5000&&!ybTick.f){ybTick.f=1;ybFire();toast(`<span style="font-size:28px">🎉</span><span><b>Mutlu yıllar!</b> Hoş geldin ${ybNext()}!</span>`)}return}
+  const s=Math.floor(L/1000),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];bx.forEach(b=>{b.innerHTML=["gün","saat","dakika","saniye"].map((n,i)=>`<span><b>${String(v[i]).padStart(2,"0")}</b><small>${LANG==="en"?["days","hours","minutes","seconds"][i]:n}</small></span>`).join("")})}
+
+// Günlük hediye: her gün bir bilgi + mağaza puanı
+const YBBILGI=["Kar taneleri altı kollu ya da altıgendir; çünkü su molekülleri donarken altıgen bir düzende dizilir.","Yeni taze kar sesi soğurur. Kar yağınca sokakların sessizleşmesinin bir nedeni budur.","Yeni yıla ilk giren ülke, Büyük Okyanus'taki Kiribati'dir. Türkiye'den 11 saat önce kutlarlar!","Türkiye miladi takvimi 1 Ocak 1926'da kullanmaya başladı.","2027 bir asal sayıdır: 1'den ve kendisinden başka böleni yoktur.","2027 artık yıl değildir, 365 gün sürer. Sıradaki artık yıl 2028'dir.","İngilizcede ocak ayının adı olan January, Roma mitolojisinde kapıların ve başlangıçların tanrısı Janus'tan gelir.","Havai fişeklere renk veren metal tuzlarıdır: stronsiyum kırmızı, baryum yeşil, bakır mavi renk verir.","Bir yılda 8.760 saat vardır. Günde 30 dakika çalışırsan yılda 182 saatten fazla çalışmış olursun!","Dünya, Güneş'in çevresindeki bir turunu yaklaşık 365 gün 6 saatte tamamlar. Artan saatler dört yılda bir gün eder.","Kuzey Yarım Küre'de en uzun gece 21 Aralık'tadır. Yani günler artık uzamaya başladı!","Dünya, ocak ayının ilk günlerinde Güneş'e en yakın konumundadır. Kışın nedeni uzaklık değil, eksen eğikliğidir."];
+function ybGift(){return lsGet("ybHediye",{al:[],p:0})}
+function ybGiftHTML(){const G=ybGift(),t=dayStr(),ac=G.al.includes(t),n=Math.max(0,G.al.length-1)%YBBILGI.length;
+  return `<div class="about ybgift"><h2 style="margin-top:0">🎁 Günün hediyesi</h2>${ac?`<div class="ybopen">🎊</div><p><b>Biliyor muydun?</b> ${YBBILGI[n]}</p><p class="crumb">Bugünkü hediyeni açtın. Yılbaşı hediyelerinden toplam 🪙 ${G.p} puan kazandın. ${ybIn(new Date(Date.now()+864e5))?"Yarın yenisi var!":""}</p>`:`<button type="button" class="ybbox" id="ybac" aria-label="Hediyeyi aç">🎁</button><p>Dokun ve aç! İçinde mağaza puanı ve ilginç bir bilgi var.</p>`}<div class="vids" style="justify-content:center"><a class="mini" href="#magaza">🎨 Mağazaya git</a></div></div>`}
+{const _c=coins;coins=function(){return Math.max(0,ST.correct+EARNED.length*25+v3allPts()+(ybGift().p||0)-shopGet().h)}}
+if(YB||["av_kardan","av_agac","av_geyik","av_kutu"].some(k=>shopGet().al.includes(k))){SHOP.unshift(["av_kardan","⛄","Kardan Adam (yılbaşı)",30],["av_agac","🎄","Yılbaşı Ağacı (yılbaşı)",30],["av_geyik","🦌","Kış Geyiği (yılbaşı)",40],["av_kutu","🎁","Hediye Kutusu (yılbaşı)",40]);shopApply()}
+
+// Kardan Adam Testi
+function ybTest(){const box=document.getElementById("ybtest");if(!box)return;const g0=lsGet("sinifim","")||"5",g=D[g0]?g0:"5",pool=[];for(const s in D[g])D[g][s].forEach(t=>pool.push([t[2],t[3],t[4],g+"|"+s+"|"+t[0]]));const Q=shuffle(pool).slice(0,8);let i=0,ok=0,busy=false;
+  const man=()=>{const P=[`<ellipse cx="100" cy="196" rx="86" ry="10" fill="#cbd5e1"/>`,`<circle cx="100" cy="158" r="38"/>`,`<circle cx="100" cy="102" r="28"/>`,`<circle cx="100" cy="58" r="21"/>`,`<g fill="#111827" stroke="none"><circle cx="93" cy="54" r="2.8"/><circle cx="107" cy="54" r="2.8"/></g>`,`<path d="M100 59l19 5-19 3z" fill="#f97316" stroke="none"/>`,`<g stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M74 98L42 78M126 98l32-20"/></g>`,`<path d="M80 76q20 11 40 0l2 8q-22 11-44 0zM114 82l8 24-9 2-6-24z" fill="#dc2626" stroke="none"/>`,`<g fill="#111827" stroke="none"><rect x="77" y="36" width="46" height="6" rx="2"/><rect x="85" y="12" width="30" height="26" rx="2"/><rect x="85" y="30" width="30" height="5" fill="#dc2626"/></g>`];
+    return `<svg viewBox="0 0 200 210" class="ybman" role="img" aria-label="Kardan adam: ${ok} / ${Q.length} parça" fill="#fff" stroke="#94a3b8" stroke-width="2">${P.slice(0,ok+1).join("")}</svg>`};
+  const show=()=>{busy=false;if(i>=Q.length){gameDone();box.innerHTML=`<div style="text-align:center">${man()}<h3>${ok===Q.length?"🏆 Kardan adamın tamamlandı!":ok>=5?"👏 Neredeyse tamam!":"❄️ Kar biraz az geldi, tekrar dene!"}</h3><p><b>${ok}/${Q.length}</b> doğru</p><button class="send" type="button" id="ybagain">🔄 Yeniden yap</button></div>`;document.getElementById("ybagain").onclick=ybTest;if(ok===Q.length)ybFire();return}
+    const q=Q[i];box.innerHTML=`<div class="ybtw">${man()}<div><p class="crumb">${g}. sınıf · Soru ${i+1}/${Q.length}</p>${qHTML(q[0],q[1],q[2],q[3])}</div></div>`};
+  box.onclick=e=>{if(busy||!e.target.closest(".opt"))return;setTimeout(()=>{const o=box.querySelector(".opts");if(busy||!o||!o.dataset.done)return;busy=true;if(!o.querySelector(".no"))ok++;const old=box.querySelector(".ybman");if(old)old.outerHTML=man();i++;setTimeout(()=>{if(box.isConnected)show()},1300)},0)};show()}
+
+// Tebrik kartı
+const YBMSG=["Yeni yılın sağlık, mutluluk ve başarı getirsin!","Birlikte öğrendiğimiz nice yıllara!","Emeklerin için teşekkürler, mutlu yıllar öğretmenim!","Seni çok seviyorum, mutlu yıllar canım ailem!","Yeni yılda bütün derslerin 100 olsun!"];
+function ybCard(){const cv=document.getElementById("ybcv"),f=document.getElementById("ybf");if(!cv||!f)return;const x=cv.getContext("2d"),W=1080,y=ybNext(),T=[["#0f172a","#1e40af"],["#7f1d1d","#dc2626"],["#052e16","#15803d"]][+f.r.value||0],G=x.createLinearGradient(0,0,0,W);G.addColorStop(0,T[0]);G.addColorStop(1,T[1]);x.fillStyle=G;x.fillRect(0,0,W,W);
+  for(let i=0;i<120;i++){const a=Math.sin(i*91.7)*43758.5,b=Math.sin(i*47.3)*24634.6;x.fillStyle=`rgba(255,255,255,${.25+(i%5)*.13})`;x.beginPath();x.arc((a-Math.floor(a))*W,(b-Math.floor(b))*W,2+i%6,0,6.3);x.fill()}
+  x.fillStyle="#fff";x.beginPath();x.moveTo(0,W);x.lineTo(0,930);x.quadraticCurveTo(270,850,560,935);x.quadraticCurveTo(820,1000,W,900);x.lineTo(W,W);x.fill();
+  x.textAlign="center";x.font="110px sans-serif";x.fillText("🎄",150,930);x.fillText("⛄",930,925);x.fillText("🎁",300,965);
+  const line=(t,yy,s,w)=>{x.font=`${w||800} ${s}px Nunito,sans-serif`;while(x.measureText(t).width>940&&s>26){s-=2;x.font=`${w||800} ${s}px Nunito,sans-serif`}x.fillText(t,W/2,yy)};
+  x.fillStyle="#fde68a";line("Mutlu Yıllar "+y,215,112,900);x.fillStyle="#fff";if(f.k.value.trim())line("Sevgili "+f.k.value.trim()+",",355,62);
+  x.font="700 52px Nunito,sans-serif";const ws=f.m.value.trim().split(/\s+/),L=[""];ws.forEach(w=>{const n=(L[L.length-1]+" "+w).trim();if(x.measureText(n).width>880&&L[L.length-1])L.push(w);else L[L.length-1]=n});L.slice(0,5).forEach((l,i)=>x.fillText(l,W/2,460+i*68));
+  if(f.i.value.trim()){x.fillStyle="#fde68a";line(f.i.value.trim(),830,50)}}
+function ybPage(){const y=ybNext(),H=lsGet("ybHedef",[]),me=curProfile();
+  app.innerHTML=`<div class="crumb"><a href="#">Ana Sayfa</a> › Yılbaşı</div><div class="hero ybhero"><h1>🎄 ${ybLeft()>0?`${y} geliyor!`:`Hoş geldin ${y}!`}</h1><p>Geri say, hediyeni aç, kardan adam yap, sevdiklerine kart gönder.</p><div class="ybcount" data-ybc></div></div>
+  <div class="vids"><button class="send" type="button" id="ybf1">🎆 Havai fişek patlat</button><button class="mini" type="button" id="ybtg">${ybOn()?"❄️ Karı ve ışıkları kapat":"❄️ Karı ve ışıkları aç"}</button><a class="mini" href="#yilozeti">📊 Yıl Özetim</a></div>
+  ${ybIn()?ybGiftHTML():""}
+  <h2>⛄ Kardan Adam Testi</h2><div class="about" id="ybtest"><p>8 soru, her doğru cevapta kardan adamına bir parça eklenir. Bakalım tamamlayabilecek misin?</p><button class="send" type="button" id="ybgo">▶️ Başla</button></div>
+  <h2>💌 Yılbaşı kartı hazırla</h2><form class="about rform" id="ybf"><label>Kime?<input name="k" maxlength="24" placeholder="Örn. Öğretmenim" autocomplete="off"></label><label>Mesaj<select name="h">${YBMSG.map(m=>`<option>${m}</option>`).join("")}<option value="">Kendim yazacağım</option></select></label><label>Mesajın<input name="m" maxlength="120" value="${YBMSG[0]}"></label><label>Kimden?<input name="i" maxlength="24" value="${esc(me.name||"")}" autocomplete="off"></label><label>Renk<select name="r"><option value="0">Gece mavisi</option><option value="1">Kırmızı</option><option value="2">Çam yeşili</option></select></label><canvas id="ybcv" width="1080" height="1080" aria-label="Kart önizlemesi"></canvas><button class="send" type="submit">🖼️ Kartı indir</button><p class="crumb">Kart cihazında hazırlanır, hiçbir yere gönderilmez.</p></form>
+  <h2>✨ ${y} hedeflerim</h2><div class="about"><form class="tsearch" id="ybh"><input maxlength="80" placeholder="Örn. Her gün 10 soru çözeceğim" aria-label="Yeni hedef" required><button class="send" type="submit">➕ Ekle</button></form><ul class="callist">${H.map((h,i)=>`<li><button type="button" class="tkb" data-ybd="${i}" aria-label="Tamamlandı">${h.ok?"✅":"⬜"}</button> ${esc(h.t)} <button type="button" class="tkb" data-ybs="${i}" aria-label="Sil">🗑️</button></li>`).join("")||"<li>Henüz hedef yazmadın.</li>"}</ul></div>`;
+  ybTick();const f=document.getElementById("ybf");f.oninput=e=>{if(e.target.name==="h"){f.m.value=f.h.value;if(!f.h.value)f.m.focus()}ybCard()};ybCard();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ybCard);
+  f.onsubmit=e=>{e.preventDefault();ybCard();document.getElementById("ybcv").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="yilbasi-karti-"+y+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
+  document.getElementById("ybf1").onclick=ybFire;document.getElementById("ybgo").onclick=ybTest;
+  document.getElementById("ybtg").onclick=e=>{try{localStorage.setItem("ybTema",ybOn()?"0":"1")}catch(x){}ybApply();e.target.textContent=ybOn()?"❄️ Karı ve ışıkları kapat":"❄️ Karı ve ışıkları aç"};
+  const ac=document.getElementById("ybac");if(ac)ac.onclick=()=>{const G=ybGift(),t=dayStr();if(G.al.includes(t))return;const p=t.slice(5)==="01-01"?100:YBPUAN;G.al.push(t);G.p=(G.p||0)+p;lsSet("ybHediye",G);document.querySelector(".ybgift").outerHTML=ybGiftHTML();toast(`🎁 +${p} mağaza puanı kazandın!`)};
+  document.getElementById("ybh").onsubmit=e=>{e.preventDefault();const A=lsGet("ybHedef",[]);A.push({t:e.target.querySelector("input").value.trim().slice(0,80),ok:0});lsSet("ybHedef",A.slice(-30));ybRe()};
+  app.querySelectorAll("[data-ybd]").forEach(b=>b.onclick=()=>{const A=lsGet("ybHedef",[]),h=A[+b.dataset.ybd];if(h){h.ok=h.ok?0:1;lsSet("ybHedef",A);b.textContent=h.ok?"✅":"⬜"}});
+  app.querySelectorAll("[data-ybs]").forEach(b=>b.onclick=()=>{const A=lsGet("ybHedef",[]);A.splice(+b.dataset.ybs,1);lsSet("ybHedef",A);ybRe()})}
+function ybRe(){const s=scrollY;ybPage();scrollTo(0,s)}
+{const _h=home;home=function(){_h();if(!ybIn()||isGated())return;const hr=app.querySelector(".hero"),op=ybGift().al.includes(dayStr());if(hr)hr.insertAdjacentHTML("afterend",`<a class="ybban" href="#yilbasi"><div class="ybtxt"><b>🎄 ${ybLeft()>0?ybNext()+"'ye geri sayım":"Mutlu yıllar!"}</b><small>${op?"Kardan adam yap, kart hazırla →":"🎁 Bugünkü hediyen seni bekliyor →"}</small></div><div class="ybcount" data-ybc></div></a>`);ybTick()}}
+{const _r=route;route=function(){if(!isGated()&&location.hash==="#yilbasi"){ybPage();window.scrollTo(0,0);try{v3a11y();v3tr(app)}catch(e){}return}_r()}}
+if(YB)TOOLS.unshift(["yilbasi","🎄","Yılbaşı Köşesi","Geri sayım, hediye, kart ve kardan adam"]);
+ONEMLI.push(["01-01","Yılbaşı","🎄"]);
+Object.assign(EN,{"Yılbaşı Köşesi":"New Year Corner","Geri sayım, hediye, kart ve kardan adam":"Countdown, gift, card and snowman","🎁 Günün hediyesi":"🎁 Gift of the day","⛄ Kardan Adam Testi":"⛄ Snowman Quiz","💌 Yılbaşı kartı hazırla":"💌 Make a New Year card","🖼️ Kartı indir":"🖼️ Download card","🎆 Havai fişek patlat":"🎆 Launch fireworks"});
+ybApply();setInterval(ybTick,1000);
+
 function home(){
   const st=stats();
   let h=`<div class="hero"><h1>Ders Kütüphanesi 📚</h1><p>1'den 12'ye bütün sınıflar, dersler, konu anlatımları, örnek sorular ve YouTube videoları tek yerde.</p>
   <div class="stats"><div class="stat"><b>12</b>sınıf</div><div class="stat"><b>${st.ders}</b>ders</div><div class="stat"><b>${st.konu}</b>konu</div><div class="stat"><b>${st.soru}</b>soru</div><div class="stat"><b>${SOLVED.size}</b>doğru cevabın</div></div></div>`;
   h+=ozelBanner()+roleCard();
-  h+=`<a class="banner" href="#duyurular"><span>📢</span><div><b>Sürüm 26.12.1 yayında! 🎆</b><small>Yıl Özetim, uzatılmış 11. sınıf Edebiyat, Tarih ve Biyoloji konuları, 63 yeni soru, düzeltmeler →</small></div></a>`;
+  h+=`<a class="banner" href="#duyurular"><span>📢</span><div><b>Sürüm 26.12.2 yayında! 🎄</b><small>Yılbaşı güncellemesi: kar, ışıklar, geri sayım, günlük hediye, kardan adam testi ve kart yapma →</small></div></a>`;
   const last=lsGet("sonKonu",null);
   if(last&&D[last.g]&&D[last.g][last.s]) h+=`<a class="cont" href="${last.h}"><span>▶️</span><div><b>Kaldığın yerden devam et</b><small>${last.g}. Sınıf · ${subjName(last.s)} · ${D[last.g][last.s].filter(t=>SOLVED.has(last.g+"|"+last.s+"|"+t[0])).length}/${D[last.g][last.s].length} konu tamamlandı</small></div></a>`;
   h+=`<a class="cont" href="#siniflar" style="border-left-color:#16a34a"><span>📚</span><div><b>Sınıflar</b><small>İlkokul · Ortaokul · Lise — 1'den 12'ye bütün sınıflar ve dersler →</small></div></a>`;
