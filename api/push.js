@@ -10,7 +10,7 @@ const SITE = "https://derskutuphanesi.vercel.app", SUBS = "dk:push:subs", MAX = 
 const LIMIT = new Map();
 async function cmd(...args) {
   const r = await fetch(URL_, { method: "POST", headers: { Authorization: "Bearer " + TOK, "Content-Type": "application/json" }, body: JSON.stringify(args) });
-  if (!r.ok) throw new Error("db");
+  if (!r.ok) throw new Error("db " + r.status + " " + args[0] + " " + (await r.text()).slice(0, 200));
   return (await r.json()).result;
 }
 const sha = x => crypto.createHash("sha256").update(String(x)).digest("hex");
@@ -86,6 +86,7 @@ module.exports = async (req, res) => {
     }
     return res.status(400).json({ error: "op" });
   } catch (e) {
+    console.error("push hata", e && e.message, (e && e.cause && e.cause.code) || "");
     return res.status(502).json({ error: "db" });
   }
 };
