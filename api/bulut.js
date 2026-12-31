@@ -3,8 +3,8 @@
 // Saklanan: rastgele 10 karakterlik bulut kodu altında, PIN ile korunan profil ilerlemesi.
 // Ad, e-posta, telefon saklanmaz. Yedek son kayıttan 1 yıl sonra kendiliğinden silinir.
 const crypto = require("crypto");
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const URL_ = process.env.S_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOK = process.env.S_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const KEEP = 60 * 60 * 24 * 365;
 const MAX = 900 * 1024;
 const LIMIT = new Map();

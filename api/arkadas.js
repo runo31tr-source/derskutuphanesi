@@ -6,8 +6,8 @@
 // Güvenlik: Sadece tam kullanıcı adıyla arama yapılır (listeleme ya da kısmi arama yok),
 // yalnızca takma ad, avatar ve çalışma özeti saklanır; mesajlaşma yoktur.
 const crypto = require("crypto");
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const URL_ = process.env.S_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOK = process.env.S_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const LIMIT = new Map();
 const KEEP = 60 * 60 * 24 * 180; // 180 gün kullanılmayan kullanıcı adları silinir
 const BAD = ["admin", "yonetici", "ogretmen", "derskutuphanesi", "destek", "moderator"];

@@ -4,8 +4,8 @@
 // İmza anahtarı ilk kullanımda üretilip veritabanında tutulur. vercel.json'daki zamanlayıcı her gün
 // Türkiye saatiyle 19.00-20.00 arasında /api/push?op=gonder adresini çağırır; günde yalnızca bir kez gönderilir.
 const crypto = require("crypto");
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const URL_ = process.env.S_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const TOK = process.env.S_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const SITE = "https://derskutuphanesi.vercel.app", SUBS = "dk:push:subs", MAX = 5000;
 const LIMIT = new Map();
 async function cmd(...args) {
