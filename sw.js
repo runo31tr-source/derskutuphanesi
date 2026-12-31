@@ -1,5 +1,5 @@
 // Ders Kütüphanesi – çevrimdışı çalışma için önbellek
-const CACHE = "ders-kutuphanesi-v37";
+const CACHE = "ders-kutuphanesi-v38";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -40,4 +40,15 @@ self.addEventListener("periodicsync", e => {
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(l => l.length ? l[0].focus() : self.clients.openWindow("./")));
+});
+
+// Sunucudan gelen günlük hatırlatma (iPhone dahil, uygulama kapalıyken)
+self.addEventListener("push", e => {
+  e.waitUntil((async () => {
+    let a = null;
+    try { const c = await caches.open("ders-ayar"), r = await c.match("/__ayar"); if (r) a = await r.json(); } catch (x) {}
+    const n = new Date(), pad = x => String(x).padStart(2, "0"), today = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
+    const done = a && a.studied === today;
+    await self.registration.showNotification(done ? "🌟 Bugün çalıştın, harikasın!" : "📚 Ders çalışma zamanı!", { body: done ? "İstersen birkaç soru daha çözüp serini güçlendir." : "Bugün henüz çalışmadın. Birkaç soruyla başlayalım mı?", icon: "icon-192.png", badge: "icon-192.png", tag: "ders-hatirlatici" });
+  })());
 });
